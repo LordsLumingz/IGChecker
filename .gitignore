@@ -1,0 +1,11 @@
+# keys and tokens: never commit
+keys.env
+*.env
+
+# run output, logs, downloaded images, local history
+hasil/
+logs/
+cache/
+gambar/
+sudah_dicek.csv
+__pycache__/
