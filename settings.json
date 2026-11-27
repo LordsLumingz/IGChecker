@@ -16,10 +16,10 @@
   "double_check": false,
   "log_reasoning": true,
   "min_words_in_image": 6,
-  "accounts_to_suggest": 40,
-  "posts_per_account": 25,
-  "carousel_max_slides": 3,
-  "max_images_per_run": 15,
+  "accounts_to_suggest": 20,
+  "posts_per_account": 20,
+  "carousel_max_slides": 10,
+  "max_images_per_run": 400,
   "shuffle_accounts": true,
   "graph_api_version": "v26.0",
   "posts_in_message": 0,
@@ -27,7 +27,7 @@
   "repeat_gap_min": 4,
   "repeat_gap_max": 9,
   "collapse_repeats_from": 3,
-  "max_posts_per_account": 3,
+  "max_posts_per_account": 20,
   "posts_from": "",
   "posts_until": "",
   "ig_max_pages_per_account": 6,
@@ -35,6 +35,35 @@
   "prices_usd_per_million": {
     "claude-haiku-5-5": {"input": 0.10, "cached_input": 0.01, "output": 0.50, "cache_write_factor": 1.25}
   },
+  "boilerplate": {
+    "*": ["Swipe", "Geser"],
+    "bankmandiri": [
+      "Danantara Indonesia", "mandiri", "Tumbuh Bersama Majukan Indonesia",
+      "Livin' Call by Mandiri", "mandiri call 14000", "MITA 081 1841 4000", "bankmandiri.co.id",
+      "Bank Mandiri berizin dan diawasi oleh Otoritas Jasa Keuangan & Bank Indonesia, serta merupakan peserta penjaminan LPS"
+    ],
+    "bni46": [
+      "Danantara Indonesia",
+      "BNI berizin dan diawasi oleh Otoritas Jasa Keuangan & Bank Indonesia",
+      "BNI merupakan peserta penjaminan LPS", "bni.co.id", "BNI Call 1500046"
+    ],
+    "indomaret": [
+      "38th Semangat Melayani", "Semangat Melayani", "Indomaret mudah dan hemat", "mudah dan hemat",
+      "Khusus Member poinku", "1500-280", "www.indomaret.co.id", "www.klikindomaret.com", "INDOMARET"
+    ],
+    "telkomuniversity": [
+      "Telkom University", "#Contribute to the World", "Diktisaintek Berdampak",
+      "#1 Best Private University Indonesia", "Best Private University Indonesia",
+      "www.telkomuniversity.ac.id", "Universitas Telkom", "@teluniversity"
+    ],
+    "ojkindonesia": [
+      "Otoritas Jasa Keuangan", "www.ojk.go.id", "ojkindonesia", "official.ojk", "ojk_indonesia", "Kontak OJK 157"
+    ]
+  },
+  "boilerplate_auto_drop": false,
+  "boilerplate_learn_min_images": 4,
+  "boilerplate_learn_share": 0.6,
+  "boilerplate_learn_edge_lines": 3,
   "student_name": "Azim Muzakki Hasnan",
   "student_id": "16",
   "lecturer_name": "Ibu Hanny Luvytasari",
