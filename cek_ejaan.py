@@ -494,6 +494,7 @@ class AIClient:
         self.no_thinking = set()    # models that refuse reasoning summaries
         self.calls = 0
         self.tokens = {"in": 0, "out": 0, "thinking": 0, "cached": 0, "cache_write": 0}
+        self.tokens_by_model = {}   # model -> same keys as self.tokens (a fallback model has its own price)
         self.last_thoughts = ""
         self.gap = 0.0
 
@@ -593,6 +594,12 @@ class AIClient:
         self.tokens["thinking"] += tthink
         self.tokens["cached"] += tcached
         self.tokens["cache_write"] += usage.get("cacheWriteTokenCount", 0) or 0
+        per = self.tokens_by_model.setdefault(model, {"in": 0, "out": 0, "thinking": 0, "cached": 0, "cache_write": 0})
+        per["in"] += tin
+        per["out"] += tout
+        per["thinking"] += tthink
+        per["cached"] += tcached
+        per["cache_write"] += usage.get("cacheWriteTokenCount", 0) or 0
         short_key = self.short_key(key)
         summary = {"service": self.provider, "model": model, "key_used": short_key, "http": status,
                    "tokens": {"in": tin, "out": tout, "thinking": tthink, "cached": tcached}, "error": (err or "")[:300]}
@@ -2027,10 +2034,27 @@ def estimate_cost(settings, model, tk, split=False):
     return (usd_in, usd_out) if split else usd_in + usd_out
 
 
+def run_cost(settings, gem):
+    """(input_usd, output_usd) for this run, each model's tokens at its own price
+    (a fallback model may cost more or less than the main one), or None when a
+    model that was used has no price in settings.json."""
+    by_model = {m: tk for m, tk in gem.tokens_by_model.items() if any(tk.values())}
+    if not by_model:
+        return estimate_cost(settings, gem.cost_model, gem.tokens, split=True)
+    usd_in = usd_out = 0.0
+    for m, tk in by_model.items():
+        parts = estimate_cost(settings, m, tk, split=True)
+        if parts is None:
+            return None
+        usd_in, usd_out = usd_in + parts[0], usd_out + parts[1]
+    return usd_in, usd_out
+
+
 def record_cost(settings, gem, command, images):
     """Adds this run to cache\\biaya.json and returns (usd, total_usd), or (None, None)."""
-    model = gem.cost_model
-    parts = estimate_cost(settings, model, gem.tokens, split=True)
+    used = [m for m, tk in gem.tokens_by_model.items() if any(tk.values())]
+    model = ", ".join(used) or gem.cost_model
+    parts = run_cost(settings, gem)
     if parts is None:
         return None, None
     usd = sum(parts)
@@ -2052,6 +2076,7 @@ def offer_dm(settings, run_dir):
     IG_DM_TO in keys.env; asks first; never fails the run."""
     if settings.get("dm_after_run", "ask") == "off":
         return
+    sent, chunks = 0, []
     try:
         keys = load_keys()
         import kirim_dm
@@ -2073,13 +2098,17 @@ def offer_dm(settings, run_dir):
         version = settings.get("graph_api_version", "v26.0")
         for i, chunk in enumerate(chunks, 1):
             kirim_dm.send_text(host, tok, to, chunk, version)
+            sent = i
             say(f"    sent {i}/{len(chunks)}")
             if i < len(chunks):
                 time.sleep(kirim_dm.PAUSE_SEC)
         LOG.event("DM", "OK", f"{len(chunks)} message(s) sent")
     except (Exception, SystemExit) as e:      # DM is optional; never break a finished run
-        say(f"    DM not sent: {type(e).__name__}: {e}")
-        LOG.event("DM", "FAIL", f"{type(e).__name__}: {e}")
+        if sent:    # some messages already went out: say so, so they aren't sent twice
+            say(f"    DM stopped after {sent}/{len(chunks)} message(s): {type(e).__name__}: {e}")
+        else:
+            say(f"    DM not sent: {type(e).__name__}: {e}")
+        LOG.event("DM", "FAIL", f"{sent}/{len(chunks)} sent; {type(e).__name__}: {e}")
 
 
 def finish(gem, settings, run_dir, posts, rb, title):
@@ -2112,8 +2141,7 @@ def finish(gem, settings, run_dir, posts, rb, title):
         f"thinking {gem.tokens['thinking']:,}")
     say(f"Cached input tokens: {tcached:,}{share} (read from the cache, billed at the cheaper rate)")
     if usd is not None:
-        model = gem.cost_model
-        c_in, c_out = estimate_cost(settings, model, gem.tokens, split=True)
+        c_in, c_out = run_cost(settings, gem)
         say(f"Estimated cost: ${usd:.4f} this run (${usd / max(1, gem.calls):.4f} per call)  |  "
             f"${usd_total:.4f} over all runs")
         say(f"  input ${c_in:.4f}  |  output ${c_out:.4f} (output includes thinking)")

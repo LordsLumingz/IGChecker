@@ -33,8 +33,9 @@ import pesan
 SUFFIX = "_manual"
 # Link lists (id, account, slide, permalink, timestamp, file). gambar_simpan/daftar.csv is
 # written by the 'download' command; data_tautan_gambar_simpan/daftar.csv is a larger copy
-# kept by hand. Both are read; a row in the first file found wins.
-LINKS_CSVS = [ce.BASE / "data_tautan_gambar_simpan" / "daftar.csv", ce.SAVED_DIR / "daftar.csv"]
+# kept by hand. Both are read; for a file in both, the row from gambar_simpan/daftar.csv
+# wins, since 'download' rewrites it and the hand-kept copy can be out of date.
+LINKS_CSVS = [ce.SAVED_DIR / "daftar.csv", ce.BASE / "data_tautan_gambar_simpan" / "daftar.csv"]
 
 
 def new_run_dir(prefix="folder"):

@@ -19,7 +19,7 @@
   "accounts_to_suggest": 20,
   "posts_per_account": 20,
   "carousel_max_slides": 10,
-  "max_images_per_run": 100000,
+  "max_images_per_run": 400,
   "shuffle_accounts": true,
   "graph_api_version": "v26.0",
   "posts_in_message": 0,
