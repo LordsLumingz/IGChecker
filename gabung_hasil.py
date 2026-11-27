@@ -41,12 +41,12 @@ def collect():
             continue
         runs += 1
         for p in json.loads((run / "hasil.json").read_text(encoding="utf-8")):
-            if not p.get("findings"):
-                continue
+            # Posts without findings count too: a newer run that found nothing
+            # replaces an older run's findings for the same post.
             key = (p.get("permalink") or Path(p["image_file"]).name, p.get("slide", ""))
             chosen.pop(key, None)            # re-insert so the order follows the newest run
             chosen[key] = (run, p)
-    return runs, list(chosen.values())
+    return runs, [(run, p) for run, p in chosen.values() if p.get("findings")]
 
 
 def point_images(items):
@@ -179,7 +179,10 @@ def slim_page(base_text, posts):
 
 def build_slim(posts):
     SLIM.mkdir(parents=True, exist_ok=True)
-    base = (FULL / "pesan_dosen.txt").read_text(encoding="utf-8")
+    # tr.apply() does not write pesan_dosen.txt when the message is empty or the
+    # original is not in the 'salah -> benar' format: fall back to the original.
+    src = next((f for f in (FULL / "pesan_dosen.txt", FULL / "pesan_dosen.asli.txt") if f.exists()), None)
+    base = src.read_text(encoding="utf-8") if src else ""
     page = SLIM / "laporan.html"
     old = page.read_text(encoding="utf-8") if page.exists() else ""
     new = slim_page(base, posts)

@@ -34,7 +34,7 @@ BASE = Path(__file__).resolve().parent
 KEYS_FILE = BASE / "keys.env"
 SETTINGS_FILE = BASE / "settings.json"
 HASIL = BASE / "hasil"
-MAX_CHARS = 1000        # Instagram text message limit
+MAX_CHARS = 1000        # Instagram text message limit, in UTF-8 bytes
 PAUSE_SEC = 2           # pause between messages
 
 
@@ -68,18 +68,29 @@ def latest_payload():
     return files[-1]
 
 
+def size(s):
+    """Instagram counts the limit in UTF-8 bytes, not characters."""
+    return len(s.encode("utf-8"))
+
+
+def cut(line):
+    """The longest start of the line that fits MAX_CHARS bytes, without splitting a character."""
+    return line.encode("utf-8")[:MAX_CHARS].decode("utf-8", "ignore")
+
+
 def split_payload(text):
-    """Pack lines into messages of at most MAX_CHARS; a longer line is cut."""
+    """Pack lines into messages of at most MAX_CHARS UTF-8 bytes; a longer line is cut."""
     chunks, cur = [], ""
     for line in text.replace("\r\n", "\n").split("\n"):
-        while len(line) > MAX_CHARS:
+        while size(line) > MAX_CHARS:
             if cur:
                 chunks.append(cur)
                 cur = ""
-            chunks.append(line[:MAX_CHARS])
-            line = line[MAX_CHARS:]
+            head = cut(line)
+            chunks.append(head)
+            line = line[len(head):]
         candidate = line if not cur else cur + "\n" + line
-        if len(candidate) > MAX_CHARS:
+        if size(candidate) > MAX_CHARS:
             chunks.append(cur)
             cur = line
         else:

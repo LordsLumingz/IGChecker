@@ -100,12 +100,20 @@ def build(run_dir):
             continue
 
         raw = r.get("temuan") or []
-        kept = ce.filter_findings(raw, text, rb, f"{account} {link['slide']}".strip())
+        label = f"{account} {link['slide']}".strip()
+        kept = ce.filter_findings(raw, text, rb, label)
+        # The free part of check_image's italic filter (P412): a foreign word that the
+        # read text already shows as *italic* is correct. The image-based check is an
+        # API call, so it is not done here.
+        italic = [f for f in kept if f["kaidah"] == "MIR-01" and ce.already_italic(text, f["salah"])]
+        for f in italic:
+            ce.LOG.event("FILTER", "P412", f'already italic in the read text: "{f["salah"]}" -> "{f["benar"]}" [MIR-01]', label)
+        kept = [f for f in kept if f not in italic]
         kept = [{"salah": f["salah"], "benar": f["benar"], "kaidah": f["kaidah"], "rujukan": f["rujukan"],
                  "alasan": f.get("alasan", ""), "keyakinan": f.get("keyakinan", "tinggi")} for f in kept]
         dropped += len(raw) - len(kept)
         res["findings"] = kept
-        ce.headline_test(res, rb, f"{account} {link['slide']}".strip())
+        ce.headline_test(res, rb, label)
         posts.append({"account": account, **link, "image_file": f"gambar/{name}", **res})
 
     ce.drop_boilerplate(posts, settings, run_dir)

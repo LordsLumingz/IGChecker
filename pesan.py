@@ -35,10 +35,17 @@ def post_link(p):
     return p.get("permalink") or placeholder(p.get("image_file", ""))
 
 
+def one_line(s):
+    """Collapse all whitespace (line breaks included) to single spaces."""
+    return " ".join((s or "").split())
+
+
 def item(f, slide=""):
-    """One finding -> [salah, benar, slide]; Instagram shows _word_ as italics."""
-    salah = f["salah"].replace("*", "")
-    benar = re.sub(r"\*([^*]+)\*", r"_\1_", f["benar"]).replace("*", "")
+    """One finding -> [salah, benar, slide]; Instagram shows _word_ as italics.
+    Whitespace (also a line break in a quote spanning two lines) becomes one space,
+    so every finding stays on one line and terapkan_review.py can read it back."""
+    salah = one_line(f["salah"].replace("*", ""))
+    benar = one_line(re.sub(r"\*([^*]+)\*", r"_\1_", f["benar"]).replace("*", ""))
     return [salah, benar, slide]
 
 

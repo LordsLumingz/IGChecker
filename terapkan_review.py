@@ -33,7 +33,7 @@ import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 
-from pesan import NO_LINK, block_link, render
+from pesan import NO_LINK, block_link, one_line, render
 
 HERE = Path(__file__).resolve().parent
 HASIL = HERE / "hasil"
@@ -191,7 +191,7 @@ def apply(run):
     legacy_ok = sum(1 for b in blocks if b["link"] == NO_LINK) == 1
     dropped = 0
     for scope, link, acc, salah in rv.drop:
-        key = salah.lower()
+        key = one_line(salah).lower()      # message lines are one-line (pesan.item)
         target = block_link(link)
         for b in blocks:
             if scope == "akun":
