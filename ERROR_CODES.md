@@ -8,7 +8,9 @@ Every line in `run.log` and every record in `calls.jsonl` has one of these codes
 |---|---|---|
 | OK | Success |  |
 
-## Gemini (G)
+## AI: Gemini or Claude (G)
+
+The G codes are used for both providers ("provider" in settings.json). With Claude there is no daily quota: G104 is waited out and never turns into G105.
 
 | Code | Meaning | What to do |
 |---|---|---|
@@ -23,6 +25,8 @@ Every line in `run.log` and every record in `calls.jsonl` has one of these codes
 | G109 | Gemini's answer was not valid JSON; retrying | Nothing; it retries with the other key. |
 | G110 | Gemini rejected the request (bad request) | Send the log line to Claude. |
 | G111 | Model doesn't support reasoning summaries; retried without them | Nothing; it retries without reasoning summaries for that model. |
+| G112 | Claude credit balance too low | Top up at console.anthropic.com (Billing), then run again. |
+| G113 | Answer cut off at the token limit (not retried) | Raise claude_max_tokens or lower claude_effort in settings.json. That image is skipped. |
 
 ## Instagram (I)
 
@@ -56,6 +60,10 @@ Every line in `run.log` and every record in `calls.jsonl` has one of these codes
 | P407 | Double-check failed; findings kept unverified | Review those findings yourself; they weren't double-checked. |
 | P408 | Capital change taken out: the line is a title-case headline (KAP-14) | Nothing. Capitals on a headline, label or button are correct. |
 | P409 | Capital change marked "PERLU DICEK": code cannot tell headline from running text | Look at the picture and decide; it is in laporan.html, not in pesan_dosen.txt. |
+| P410 | Finding dropped: it sits in the account's header/footer (`boilerplate` in settings.json) | Nothing. If a real error was dropped, shorten or remove that entry in `boilerplate`. |
+| P411 | A line repeats at the top/bottom of most images of one account | Check `boilerplate_saran.json` in the run folder; copy real header/footer lines into `boilerplate`. Set `boilerplate_auto_drop` to true to drop them automatically. |
+| P412 | Foreign-word finding dropped: the word is already italic (read text or the italic check) | Nothing. Unsure answers stay in the report as "perlu dicek". Set `italic_check` to false to skip the extra call. |
+| P413 | The italic check call failed | Nothing; the foreign-word findings are kept unchecked. |
 
 ## Setup / config (C)
 

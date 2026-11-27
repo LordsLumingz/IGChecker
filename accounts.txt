@@ -1,43 +1,34 @@
 # One Instagram username per line. Lines starting with # are ignored.
-# Made by Gemini; wrong usernames are removed automatically during 'run'.
-# You can add or delete accounts freely.
+# Verified in the browser on 2026-11-22 (exists, public). Business/creator status is checked during 'run' or 'download'.
+# Wrong usernames are removed automatically.
 
-bank_jateng                      # Bank Jateng | Bank
-bankbjr                          # Bank BJB | Bank
-bankjatim                        # Bank Jatim | Bank
-bprks_official                   # BPR KS | Bank
-bank_jogja                       # Bank Jogja | Bank
-bank_ntb_syariah                 # Bank NTB Syariah | Bank
-bankdki                          # Bank DKI | Bank
-telkomuniversity                 # Telkom University | Universitas
-unnes_official                   # Universitas Negeri Semarang | Universitas
-unpas_official                   # Universitas Pasundan | Universitas
-undip.official                   # Universitas Diponegoro | Universitas
-ums.surakarta                    # Universitas Muhammadiyah Surakarta | Universitas
-unair_official                   # Universitas Airlangga | Universitas
-univ_pancasila                   # Universitas Pancasila | Universitas
-ojkindonesia                     # Otoritas Jasa Keuangan | Kementerian dan Lembaga Negara
-bpjskesehatan_ri                 # BPJS Kesehatan | Kementerian dan Lembaga Negara
-bpjs.ketenagakerjaan             # BPJS Ketenagakerjaan | Kementerian dan Lembaga Negara
-kemenkopukm                      # Kementerian Koperasi dan UKM | Kementerian dan Lembaga Negara
-kemenparekraf.ri                 # Kementerian Pariwisata dan Ekonomi Kreatif | Kementerian dan Lembaga Negara
-kemendag                         # Kementerian Perdagangan | Kementerian dan Lembaga Negara
-pemkot_semarang                  # Pemerintah Kota Semarang | Pemerintah Daerah
-pemkabsleman                     # Pemerintah Kabupaten Sleman | Pemerintah Daerah
-humas_jabar                      # Pemerintah Provinsi Jawa Barat | Pemerintah Daerah
-pemkab.bogor                     # Pemerintah Kabupaten Bogor | Pemerintah Daerah
-pemkot.surakarta                 # Pemerintah Kota Surakarta | Pemerintah Daerah
-humasbdg                         # Pemerintah Kota Bandung | Pemerintah Daerah
-keretaapikit                     # PT Kereta Api Indonesia | BUMN Nonbank
-pln_id                           # PT PLN (Persero) | BUMN Nonbank
-pegadaian_id                     # PT Pegadaian | BUMN Nonbank
-pertamina                        # PT Pertamina (Persero) | BUMN Nonbank
-posindonesia.ig                  # PT Pos Indonesia | BUMN Nonbank
-indomaret                        # Indomaret | Perusahaan dan Merek Besar
-alfamart                         # Alfamart | Perusahaan dan Merek Besar
-tokopedia                        # Tokopedia | Perusahaan dan Merek Besar
-rskariadi                        # RSUP Dr. Kariadi Semarang | Rumah Sakit dan Layanan Publik
-rsud_moewardi                    # RSUD Dr. Moewardi | Rumah Sakit dan Layanan Publik
-rsud_sidoarjo                    # RSUD Kabupaten Sidoarjo | Rumah Sakit dan Layanan Publik
-pdamkotasmg                      # PDAM Tirta Moedal Kota Semarang | Rumah Sakit dan Layanan Publik
-pdamtirtanadi                    # PDAM Tirtanadi Sumatera Utara | Rumah Sakit dan Layanan Publik
+bankbri_id                       # BRI | Bank BUMN
+goodlifebca                      # BCA | Bank Swasta
+bankjateng                       # Bank Jateng | Bank Daerah
+btn                              # Bank Tabungan Negara | Bank BUMN
+bank.muamalat                    # Bank Muamalat | Bank Syariah
+ugm.yogyakarta                   # Universitas Gadjah Mada | Universitas Negeri
+itb1920                          # Institut Teknologi Bandung | Universitas Negeri
+its_campus                       # ITS Surabaya | Universitas Negeri
+universitaspadjadjaran           # Universitas Padjadjaran | Universitas Negeri
+univ.brawijaya                   # Universitas Brawijaya | Universitas Negeri
+binusuniversityofficial          # Binus University | Universitas Swasta
+gunadarmaofficial                # Universitas Gunadarma | Universitas Swasta
+universitasciputra               # Universitas Ciputra Surabaya | Universitas Swasta
+kemenkes_ri                      # Kementerian Kesehatan RI | Kementerian dan Lembaga Negara
+ditjenpajakri                    # Direktorat Jenderal Pajak | Kementerian dan Lembaga Negara
+kementerianpu                    # Kementerian PU | Kementerian dan Lembaga Negara
+kemnaker                         # Kementerian Ketenagakerjaan | Kementerian dan Lembaga Negara
+dkijakarta                       # Pemprov DKI Jakarta | Pemerintah Provinsi
+jatimpemprov                     # Pemprov Jawa Timur | Pemerintah Provinsi
+surabaya                         # Pemkot Surabaya | Pemerintah Kota
+kabarsleman                      # Pemkab Sleman | Pemerintah Kabupaten
+bandungpemkab                    # Pemkab Bandung | Pemerintah Kabupaten
+kai121_                          # KAI | BUMN Nonbank
+garuda.indonesia                 # Garuda Indonesia | BUMN Nonbank
+gojekindonesia                   # Gojek | Perusahaan dan Merek Besar
+traveloka.id                     # Traveloka | Perusahaan dan Merek Besar
+bukalapak                        # Bukalapak | Perusahaan dan Merek Besar
+mayapadahospital                 # Mayapada Hospital | Rumah Sakit
+rspondokindah                    # RS Pondok Indah | Rumah Sakit
+herminahospitals                 # Hermina Hospitals | Rumah Sakit

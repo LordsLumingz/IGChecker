@@ -13,7 +13,7 @@ Setiap kesalahan WAJIB merujuk tepat satu ID di bawah ini (misalnya `KAP-03`).
 Standar penilaian tugas ini KETAT, seperti penilaian dosen bahasa Indonesia. Teks resmi akun lembaga (bank, kampus, pemerintah, perusahaan) dinilai dengan ragam baku. Karena itu:
 
 TANDAI:
-- SEMUA kata atau ungkapan bahasa asing yang tidak dicetak miring dan bukan nama diri, termasuk istilah media sosial: *follow, mention, upload, submit, like, link, story, giveaway, hashtag, engagement, password, upgrade, email, chat, cover, quiz, online, event, update, deadline* (MIR-01). Perbaikannya: dicetak miring (dan huruf kecil bila di tengah kalimat), atau diganti padanannya.
+- SEMUA kata atau ungkapan bahasa asing yang tidak dicetak miring dan bukan nama diri, termasuk istilah media sosial: *follow, mention, upload, submit, like, link, story, giveaway, hashtag, engagement, password, upgrade, email, chat, cover, quiz, online, event, update, deadline* (MIR-01). Perbaikannya mengikuti urutan pada MIR-01: UTAMAKAN padanan bahasa Indonesia; cetak miring hanya bila tidak ada padanan yang lazim dan pas dengan konteks.
 - Kata ragam cakapan atau tidak baku: *temen, buat* (berarti 'untuk'), *pengen, ikutan, gak, udah, aja, banget, bikin, kalo* (CAK-01), serta kata tidak baku pada tabel bagian 12 (KBBI-01).
 - Teks huruf kapital semua TETAP diperiksa untuk kaidah selain huruf kapital: *DI TUTUP* → *DITUTUP* (IMB-01), *SEPT'* → *SEPTEMBER* (APO-01), *QUIZ* → *KUIS*.
 - Salah ketik yang jelas: *pelanggaan* → *pelanggan* (TIK-01).
@@ -26,6 +26,9 @@ JANGAN tandai:
 - Judul, subjudul, label, dan teks poster yang tidak diakhiri titik (EYD V III.A.10).
 - Pemenggalan baris karena tata letak desain, dan teks yang terpotong tepi gambar.
 - Kata asing yang memang sudah miring pada gambar (ditandai `*...*` pada teks hasil ekstraksi).
+- Singkatan dan akronim asing (*CEO, ATM, AI, ESG, QRIS, KPR*) dan satuan atau simbol (*kg, km, Rp, %*): tidak dicetak miring.
+- Kata asing yang menjadi bagian dari nama diri lengkap: nama acara, program, kampanye, gedung, produk, layanan bermerek, atau lembaga (*Asian Development Bank*, *Jakarta Fair*, *BRImo Super App*). Nama diri tetap tegak dan tidak diganti padanannya.
+- Judul karya (buku, film, lagu, acara televisi, siniar) bukan urusan MIR-01; gunakan MIR-02.
 - Serapan yang sudah baku (lihat SRP-02) dan istilah serapan syariah yang sudah baku: *murabahah, musyarakah, wadiah, ijarah*.
 
 Setiap temuan harus: (1) mengutip bentuk salah PERSIS seperti pada teks, (2) memberi bentuk benar, (3) merujuk satu ID kaidah, (4) memberi alasan satu kalimat yang menyebut kaidahnya. Jika tidak yakin suatu bentuk salah, jangan tandai.
@@ -51,7 +54,11 @@ Setiap temuan harus: (1) mengutip bentuk salah PERSIS seperti pada teks, (2) mem
 
 ## 2. Huruf Miring (EYD V Bab I.G)
 
-- **MIR-01** [EYD V I.G.3] Kata atau ungkapan bahasa asing atau bahasa daerah ditulis miring. Tandai SETIAP kata asing yang tidak dimiringkan dan bukan nama diri (lihat bagian 0). Perbaikan: dicetak miring dan, bila di tengah kalimat, ditulis huruf kecil (*Password* → *password*), atau diganti padanannya (*link* → *tautan*, *upload* → *unggah*). Padanan juga boleh disertakan dalam kurung (EYD V III.L.1): *pemengaruh (influencer)*. Gabungan kata asing tidak diberi tanda hubung buatan: *Quality-Time* → *quality time*. Istilah asing berbentuk nama fitur juga dimiringkan bila bukan nama merek: *Mobile Banking*, *Top Up*, *Contact Center*, *Real-Time Online Transfer*, *Customer Service* (padanan: *layanan pelanggan/layanan nasabah*), *website* (padanan: *laman*).
+- **MIR-01** [EYD V I.G.3] Kata atau ungkapan bahasa asing atau bahasa daerah ditulis miring. Tandai SETIAP kata asing yang tidak dimiringkan dan bukan nama diri (lihat bagian 0). Tentukan "benar" dengan URUTAN berikut:
+  1. Bukan temuan bila kata itu sudah miring, nama diri, singkatan/akronim, atau termasuk pengecualian lain di bagian 0.
+  2. Bila ada padanan bahasa Indonesia yang lazim (KBBI, Glosarium Badan Bahasa, atau tabel di bagian 12) dan maknanya pas dengan konteks kalimat, "benar" = padanan itu, ditulis tegak tanpa bintang: *Download* → *Unduh*, *link* → *tautan*, *upload* → *unggah*, *early warning* → *peringatan dini*, *Customer Service* → *layanan pelanggan*, *website* → *laman*. Pertahankan huruf kapital awal bila kata asli berada di awal kalimat atau judul.
+  3. Bila tidak ada padanan yang lazim, atau konteks gambar tidak cukup untuk memilih padanan yang tepat, "benar" = kata asing itu dicetak miring dengan *bintang* dan, bila di tengah kalimat, huruf kecil (*Password* → *password*). Contoh: jabatan asing di depan nama orang (*Vice President* ADB Scott Morris) → *Vice President*.
+  Padanan juga boleh disertakan dalam kurung (EYD V III.L.1): *pemengaruh (influencer)*. Gabungan kata asing tidak diberi tanda hubung buatan: *Quality-Time* → *quality time*. Istilah asing berbentuk nama fitur juga dimiringkan bila bukan nama merek: *Mobile Banking*, *Top Up*, *Contact Center*, *Real-Time Online Transfer*, *Customer Service* (padanan: *layanan pelanggan/layanan nasabah*), *website* (padanan: *laman*).
 - **MIR-03** [EYD V III.E.7, I.G.3] Imbuhan bahasa Indonesia yang dirangkai dengan kata asing memakai tanda hubung, dan kata asingnya dicetak miring: *ter-*mellow, *di-*upload, *nge-*share. Salah: *ter-mellow* (asing tidak miring), *diupload*.
 - **MIR-02** [EYD V I.G.1] Judul buku, film, album lagu, acara televisi, siniar, lakon, dan nama media massa yang dikutip dalam kalimat ditulis miring.
 
